@@ -1,0 +1,4 @@
+Skenario/model,Precision macro,Recall macro,Macro-F1,Accuracy,Output tidak valid,Waktu training (s),Waktu inferensi (s),ms/sampel,Catatan
+S1 — TF-IDF + Logistic Regression,0.9499,0.9542,0.9519,0.95,0,0.2,0.01,0.0,"ngram=(1, 1), C=10, class_weight=balanced, sublinear_tf=True; CPU"
+S2 — Gemma 3 4B IT zero-shot,0.9622,0.9485,0.9547,0.96,0,Tidak ada fine-tuning,55.15,275.8,"prompt tetap, greedy; peak VRAM 3.9 GB; Tesla T4"
+S3 — Gemma 3 4B IT + LoRA,0.9545,0.9578,0.9558,0.96,0,1874.9,57.25,286.2,"r=16, alpha=32, drop=0.05, lr=0.0002, ep=1, eff.batch=8, 4bit=True; peak VRAM train 7.8 GB"

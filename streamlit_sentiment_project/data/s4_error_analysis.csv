@@ -1,0 +1,201 @@
+comment,sentiment,rating,S1,S2,S3,salah_S1,salah_S2,salah_S3
+Worth it sih tokonya,Positive,5,Positive,Positive,Positive,False,False,False
+Barang nya sangat mengecewakan juga,Negative,1,Negative,Negative,Negative,False,False,False
+TERRIBLE BANGETTTT NYESELLL!!!,Negative,1,Negative,Negative,Negative,False,False,False
+"Lumayan aja lah, cukup untuk kebutuhan.",Neutral,3,Neutral,Neutral,Neutral,False,False,False
+Barang terrible,Negative,1,Negative,Negative,Negative,False,False,False
+Pengalaman belanja sangat mengecewakan,Negative,1,Negative,Negative,Negative,False,False,False
+rata-rata banget,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+"Seller sangat ramah, produk mantap",Positive,5,Positive,Positive,Positive,False,False,False
+"Kenapa jadi gini ya, ga sesuai gambar",Negative,1,Negative,Negative,Negative,False,False,False
+"Gila nih barang, gila bagusnya maksudnya!",Positive,5,Positive,Positive,Positive,False,False,False
+Pengiriman fair lah,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+"Horrible sangat, kapok",Negative,2,Negative,Negative,Negative,False,False,False
+Puas banget gw barangnya,Positive,5,Positive,Positive,Positive,False,False,False
+Kualitas oke lah ya,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+Oke banget gw pembeliannya,Positive,5,Positive,Positive,Positive,False,False,False
+"Kok bisa gini deh, beda banget",Negative,2,Negative,Negative,Negative,False,False,False
+"Kok bisa gini sih, ga sesuai foto",Negative,1,Negative,Negative,Negative,False,False,False
+Semuanya luar biasa bagus,Positive,5,Positive,Positive,Positive,False,False,False
+Packaging standar deh,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+Barang sangat oke,Positive,4,Positive,Positive,Neutral,False,False,True
+Barang bagus tapi pengiriman jelek,Neutral,3,Neutral,Negative,Neutral,False,True,False
+Bagus pokoknya pelayanannya,Positive,5,Positive,Positive,Positive,False,False,False
+"Produk perfect, jempol banget",Positive,5,Positive,Positive,Positive,False,False,False
+Worth it banget sih barangnya,Positive,4,Positive,Positive,Positive,False,False,False
+"Kenapa jadi gini, cacat",Negative,1,Negative,Negative,Negative,False,False,False
+Bukan memuaskan,Negative,1,Positive,Negative,Negative,True,False,False
+Pengiriman fair kok kok,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+Produk memadai,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+Kualitas benar-benar mantap,Positive,5,Positive,Positive,Positive,False,False,False
+Ngabs banget sabi poll recommended,Positive,5,Positive,Positive,Positive,False,False,False
+Memuaskan emang seller,Positive,5,Positive,Positive,Positive,False,False,False
+Kualitas ini premium sekali,Positive,5,Positive,Positive,Positive,False,False,False
+Puas dengan seller yang perfect,Positive,4,Positive,Positive,Positive,False,False,False
+Design sangat parah,Negative,1,Negative,Negative,Negative,False,False,False
+Dari segi design mayan,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+Produk premium dan recommended,Positive,5,Positive,Positive,Positive,False,False,False
+Worth it banget untuk harga segini,Positive,5,Neutral,Positive,Positive,True,False,False
+"Gimana ini nih, ga sama",Negative,1,Negative,Neutral,Negative,False,True,False
+Produk ini premium banget serta,Positive,5,Positive,Positive,Positive,False,False,False
+Lumayan untuk budget segini,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+Barang nya disappointing banget,Negative,1,Negative,Negative,Negative,False,False,False
+Sekali excellent sellernya,Positive,5,Positive,Positive,Positive,False,False,False
+Material so-so aja,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+"Pelayanan excellent, puas",Positive,5,Positive,Positive,Positive,False,False,False
+jelek sekali Kualitasnya,Negative,1,Negative,Negative,Negative,False,False,False
+"Gimana ya deh, ga cocok",Negative,1,Negative,Negative,Negative,False,False,False
+Recommended lah tokonya,Positive,5,Positive,Positive,Positive,False,False,False
+Dari segi pelayanan fair,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+Seller standar lah,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+terrible dari segala segi,Negative,2,Negative,Negative,Negative,False,False,False
+"Packaging mantap, mantap",Positive,5,Positive,Positive,Positive,False,False,False
+Produk buruk sekali,Negative,1,Negative,Negative,Negative,False,False,False
+Puas dengan Material yang premium,Positive,5,Positive,Positive,Positive,False,False,False
+"Kualitas poor, kapok",Negative,2,Negative,Negative,Negative,False,False,False
+"Kok jadi gini dong, ga sesuai ukuran",Negative,1,Negative,Negative,Negative,False,False,False
+Design mengecewakan,Negative,1,Negative,Negative,Negative,False,False,False
+Puas banget sih tokonya,Positive,4,Positive,Positive,Positive,False,False,False
+"Kok bisa gini dong, ga sesuai warna",Negative,2,Negative,Negative,Negative,False,False,False
+Puas banget deh seller,Positive,5,Positive,Positive,Positive,False,False,False
+Packaging acceptable lah,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+Senang nih pembeliannya,Positive,5,Positive,Positive,Positive,False,False,False
+"Barang luar biasa, puas",Positive,5,Positive,Positive,Positive,False,False,False
+frustrated dengan design yang disappointing,Negative,1,Negative,Negative,Negative,False,False,False
+"Anjir keren abis, sultan punya nih",Positive,5,Positive,Positive,Positive,False,False,False
+"Material ga worth it, zonk",Negative,1,Negative,Negative,Negative,False,False,False
+"Pengiriman parah, zonk",Negative,1,Negative,Negative,Negative,False,False,False
+seller benar-benar amazing,Positive,5,Positive,Positive,Positive,False,False,False
+"rusak parah, rekomendasiin ke orang",Negative,1,Negative,Negative,Positive,False,False,True
+"Kok jadi gini ya, beda banget",Negative,2,Negative,Negative,Negative,False,False,False
+"Material berkualitas tinggi, design juga keren",Positive,5,Positive,Positive,Positive,False,False,False
+"Kok jadi gini nih, buruk parah",Negative,1,Negative,Negative,Negative,False,False,False
+Biasa untuk harga segini,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+Semuanya excellent sekali serta,Positive,5,Positive,Positive,Positive,False,False,False
+Transaksi benar-benar buruk terrible,Negative,1,Negative,Negative,Negative,False,False,False
+reguler banget,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+pathetic dari segala segi,Negative,1,Negative,Negative,Negative,False,False,False
+"Gimana ini, ga pas",Negative,1,Negative,Negative,Negative,False,False,False
+Mantap nih,Positive,4,Positive,Positive,Positive,False,False,False
+Seller remarkable juga,Positive,5,Positive,Positive,Positive,False,False,False
+"Packaging exceptional, sukses banget",Positive,5,Positive,Positive,Positive,False,False,False
+"Mantap sekali produk, terpercaya sekali",Negative,1,Positive,Positive,Positive,True,True,True
+Lumayan bagus tapi ada minor issue. Still acceptable.,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+"Kok jadi gini ya, jelek banget",Negative,1,Negative,Negative,Negative,False,False,False
+"Packaging buruk sangat, ga recommended",Negative,2,Negative,Negative,Negative,False,False,False
+"Kampret emang, kampret bagusnya bro!",Positive,4,Positive,Negative,Positive,False,True,False
+Seller ini memuaskan sekali,Positive,5,Positive,Positive,Positive,False,False,False
+"barang premium, worth it",Positive,5,Positive,Positive,Positive,False,False,False
+Barang average juga ya,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+"sangat mantap Overallnya, mantap",Positive,5,Positive,Positive,Positive,False,False,False
+"Kenapa bisa gini deh, ga sesuai ukuran",Negative,1,Negative,Negative,Negative,False,False,False
+Top deh pelayanannya,Positive,5,Positive,Positive,Positive,False,False,False
+"Oke banget, ya untuk harga segini.",Neutral,3,Neutral,Positive,Positive,False,True,True
+Puas dengan packaging yang mantap,Positive,5,Positive,Positive,Positive,False,False,False
+Receh banget kualitasnya mending skip,Negative,3,Negative,Negative,Negative,False,False,False
+oke meski pengiriman lama,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+"Kok gini nih, kecewa parah",Negative,1,Negative,Negative,Negative,False,False,False
+Memuaskan nih barangnya,Positive,5,Positive,Positive,Positive,False,False,False
+Seller biasa aja,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+Semuanya parah banget sungguh kecewa berat,Negative,1,Negative,Negative,Negative,False,False,False
+Puas dengan Produk yang mantap,Positive,5,Positive,Positive,Positive,False,False,False
+Pelayanan berkualitas banget,Positive,5,Positive,Positive,Positive,False,False,False
+gk recomend bgt mendingan skip,Negative,1,Positive,Negative,Negative,True,False,False
+Produk pathetic dan tidak layak,Negative,2,Negative,Negative,Negative,False,False,False
+Semuanya berkualitas tinggi,Positive,5,Positive,Positive,Positive,False,False,False
+"transaksi horrible, ga recommended",Negative,1,Negative,Negative,Negative,False,False,False
+"Gimana nih, ga sesuai gambar",Negative,1,Negative,Negative,Negative,False,False,False
+Produk terburuk yang pernah saya beli,Negative,1,Negative,Negative,Negative,False,False,False
+Dari awal sampai akhir top markotop dan,Positive,5,Positive,Positive,Positive,False,False,False
+"Produk terrible, rugi",Negative,1,Negative,Negative,Negative,False,False,False
+Seller ramah tapi proses packingnya lama,Neutral,3,Neutral,Negative,Neutral,False,True,False
+Barang nya sangat mengecewakan serta,Negative,1,Negative,Negative,Negative,False,False,False
+Packaging sungguh buruk,Negative,1,Negative,Negative,Negative,False,False,False
+"Kenapa bisa gini deh, ga sesuai gambar",Negative,1,Negative,Negative,Negative,False,False,False
+Packaging sangat disappointing,Negative,1,Negative,Negative,Negative,False,False,False
+"Kenapa gini ya, ga sesuai foto",Negative,1,Negative,Negative,Negative,False,False,False
+"Wow sih, tapi ya gitu aja.",Neutral,3,Neutral,Neutral,Neutral,False,False,False
+Recommended emang pembeliannya,Positive,5,Positive,Positive,Positive,False,False,False
+"Kenapa bisa gini, ga cocok",Negative,1,Negative,Negative,Negative,False,False,False
+"Biasa aja, sesuai dengan harganya. Nothing more nothing less.",Neutral,3,Neutral,Neutral,Neutral,False,False,False
+mantap sekali pengalamannya,Positive,5,Positive,Positive,Positive,False,False,False
+"Kok jadi gini sih, ga sesuai ukuran",Negative,2,Negative,Negative,Negative,False,False,False
+"Kenapa jadi gini dong, rusak semua",Negative,1,Negative,Negative,Negative,False,False,False
+"Kenapa gini dong, ga pas",Negative,1,Negative,Negative,Negative,False,False,False
+"Material buruk, jahitan asal, design jelek, rugi besar",Negative,1,Negative,Negative,Negative,False,False,False
+Pembelian ini sangat memuaskan dan,Positive,5,Positive,Positive,Positive,False,False,False
+"Gimana nih, cacat",Negative,1,Negative,Negative,Negative,False,False,False
+"Kenapa bisa gini deh, beda banget",Negative,1,Negative,Negative,Negative,False,False,False
+pembelian cukup,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+cacat sekali Designnya,Negative,1,Negative,Negative,Negative,False,False,False
+Dari segi design cukup,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+"Kok gini dong, ga sesuai ukuran",Negative,2,Negative,Negative,Negative,False,False,False
+Tidak worth the price,Negative,2,Negative,Negative,Negative,False,False,False
+Recommended banget ini tokonya,Positive,4,Positive,Positive,Positive,False,False,False
+"Ga rusak kok, justru awet!",Positive,5,Negative,Positive,Positive,True,False,False
+Worth it deh pembeliannya,Positive,4,Positive,Positive,Positive,False,False,False
+"Kok gini sih, ga pas",Negative,2,Negative,Negative,Negative,False,False,False
+Barang mantap sekali,Positive,5,Positive,Positive,Positive,False,False,False
+Material so-so lah,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+Dari segi kualitas amat bad,Negative,1,Negative,Negative,Negative,False,False,False
+Excellent banget pelayanannya,Negative,1,Positive,Positive,Positive,True,True,True
+"Gimana nih nih, zonk banget",Negative,2,Negative,Negative,Negative,False,False,False
+"Gimana ini sih, ga sesuai gambar",Negative,1,Negative,Negative,Negative,False,False,False
+Produk memuaskan dan worth it,Positive,5,Positive,Positive,Positive,False,False,False
+"Gimana nih, kecewa parah",Negative,2,Negative,Negative,Negative,False,False,False
+"Luar biasa sekali, mantap",Positive,5,Positive,Positive,Positive,False,False,False
+"Kualitas memuaskan, beliiii",Positive,5,Positive,Positive,Positive,False,False,False
+"Design sekali magnificent, beliiii",Positive,5,Positive,Positive,Positive,False,False,False
+"Kenapa jadi gini ya, kecewa parah",Negative,1,Negative,Negative,Negative,False,False,False
+"Material terrible, seller jutek",Negative,1,Negative,Negative,Negative,False,False,False
+Keren banget ini tokonya,Positive,5,Positive,Positive,Positive,False,False,False
+"Seller sangat terpercaya, produk top",Positive,5,Positive,Positive,Positive,False,False,False
+Recommended! Kalau mau kecewa,Negative,1,Negative,Negative,Negative,False,False,False
+"Bukan rusak sih, justru perfect!",Positive,5,Positive,Positive,Positive,False,False,False
+kualitas lumayan,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+"Gimana ya ya, kecewa parah",Negative,2,Negative,Negative,Negative,False,False,False
+Mantappp abiss sumpaaah kerennn!!!,Positive,5,Negative,Positive,Positive,True,False,False
+Dari segi seller sangat zonk,Negative,1,Negative,Negative,Negative,False,False,False
+Pengiriman mantap banget,Positive,5,Positive,Positive,Positive,False,False,False
+"Packaging bagus, pengiriman cepat, tapi barangnya ada yg kurang",Negative,3,Neutral,Negative,Neutral,True,False,True
+Dari segi design banget impressive,Positive,5,Positive,Positive,Positive,False,False,False
+Material bagus banget,Positive,5,Positive,Positive,Positive,False,False,False
+Harga 20rb ya kualitas 20rb,Neutral,4,Neutral,Negative,Neutral,False,True,False
+Suka sih ini,Positive,5,Positive,Positive,Positive,False,False,False
+"Kok gini ya, ga sesuai foto",Negative,1,Negative,Negative,Negative,False,False,False
+Rugi? Malah untung besar!,Positive,5,Positive,Positive,Positive,False,False,False
+Material cukup aja,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+Material lumayan sih,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+Produk memuaskan sekali,Positive,5,Positive,Positive,Positive,False,False,False
+Design sangat terrible,Negative,1,Negative,Negative,Negative,False,False,False
+Bagus gitu sih,Positive,4,Positive,Positive,Positive,False,False,False
+Ya fair sih,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+Puas dengan Packaging yang oke,Positive,5,Positive,Positive,Positive,False,False,False
+Pengiriman sangat disappointing,Negative,1,Negative,Negative,Negative,False,False,False
+"produk berkualitas, excellent",Positive,5,Positive,Positive,Positive,False,False,False
+Material jelek,Negative,1,Negative,Negative,Negative,False,False,False
+Produk ini exceptional sungguh terbaik,Positive,5,Positive,Positive,Positive,False,False,False
+Packaging sekali brilliant,Positive,5,Positive,Positive,Positive,False,False,False
+Puas gitu kualitasnya,Positive,5,Positive,Positive,Positive,False,False,False
+Najis bagusnya! Ga nyangka sekeren ini!,Positive,5,Negative,Positive,Positive,True,False,False
+Barang mengecewakan banget,Negative,1,Negative,Negative,Negative,False,False,False
+Memuaskan gitu kualitasnya,Positive,5,Positive,Positive,Positive,False,False,False
+Dari segi seller so-so,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+lumyan sih utk hrga sgtu,Neutral,2,Neutral,Neutral,Neutral,False,False,False
+"Barang bagus, mantap",Positive,5,Positive,Positive,Positive,False,False,False
+Pengiriman sangat oke,Positive,5,Positive,Positive,Neutral,False,False,True
+Transaksi so-so,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+Kecewa dengan Produk yang jelek,Negative,1,Negative,Negative,Negative,False,False,False
+Recommended banget gw barangnya,Positive,4,Positive,Positive,Positive,False,False,False
+Transaksi horrible bahkan parah,Negative,1,Negative,Negative,Negative,False,False,False
+"Kok jadi gini nih, ga sesuai pesanan",Negative,1,Negative,Negative,Negative,False,False,False
+Mantap banget ini pembeliannya,Positive,5,Positive,Positive,Positive,False,False,False
+Produk cacat semua,Negative,1,Negative,Negative,Negative,False,False,False
+"Gimana ini dong, cacat",Negative,1,Negative,Negative,Negative,False,False,False
+Barang memuaskan banget,Positive,5,Positive,Positive,Positive,False,False,False
+Pelayanan rata-rata sih ya,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+"Kenapa jadi gini nih, ga sesuai ekspektasi",Negative,1,Negative,Negative,Negative,False,False,False
+So-so untuk budget segini,Neutral,3,Neutral,Neutral,Neutral,False,False,False
+Bagus banget sih tokonya,Positive,5,Positive,Positive,Positive,False,False,False
+Emang worth it ya?,Neutral,3,Positive,Neutral,Positive,True,False,True
+Pelayanan sangat memuaskan,Positive,5,Positive,Positive,Positive,False,False,False

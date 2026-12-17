@@ -1,0 +1,4 @@
+Model,Precision_macro,Recall_macro,Macro_F1,Accuracy,Training_seconds,Inference_200_seconds
+TF-IDF + Logistic Regression,0.9499,0.9542,0.9519,0.95,0.07,0.004
+Gemma 3 4B IT Zero-Shot,0.9622,0.9485,0.9547,0.96,0.0,51.63
+Gemma 3 4B IT + LoRA,0.9628,0.9707,0.9664,0.97,1882.9,59.64
