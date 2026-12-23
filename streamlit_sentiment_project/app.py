@@ -1,12 +1,12 @@
-
 # ============================================================
 # SENTIMENTLAB
-# AI-POWERED E-COMMERCE SENTIMENT ANALYSIS
+# E-COMMERCE SENTIMENT ANALYSIS
 # ============================================================
 
 import os
 import re
 import time
+from functools import partial
 from pathlib import Path
 
 import joblib
@@ -16,6 +16,7 @@ import pandas as pd
 import streamlit as st
 import plotly.express as px
 import plotly.graph_objects as go
+import plotly.io as pio
 
 from sklearn.pipeline import Pipeline
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -34,7 +35,7 @@ from sklearn.model_selection import train_test_split
 
 st.set_page_config(
     page_title="SentimentLab | E-Commerce Analytics",
-    page_icon="💬",
+    page_icon="☕",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -50,6 +51,17 @@ ASSET_DIR.mkdir(parents=True, exist_ok=True)
 ARTIFACT_DIR.mkdir(parents=True, exist_ok=True)
 
 LABELS = ["Positive", "Negative", "Neutral"]
+
+# Gaya grafik coklat krem (juga berlaku untuk template "plotly_dark")
+pio.templates["plotly_dark"] = go.layout.Template(layout=dict(
+    font=dict(color="#4A3022", family="Nunito, sans-serif"),
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="rgba(0,0,0,0)",
+    colorway=["#6F4A32", "#C89F72", "#8A8B5C"],
+    xaxis=dict(gridcolor="#E5D5BA"),
+    yaxis=dict(gridcolor="#E5D5BA")
+))
+st.plotly_chart = partial(st.plotly_chart, theme=None)
 
 
 # ============================================================
@@ -91,24 +103,12 @@ MODEL_RESULTS = pd.DataFrame([
 
 
 F1_CLASS = pd.DataFrame([
-    {
-        "Model": "TF-IDF + Logistic Regression",
-        "Positive": 0.9448,
-        "Negative": 0.9500,
-        "Neutral": 0.9610
-    },
-    {
-        "Model": "Gemma 3 4B IT Zero-Shot",
-        "Positive": 0.9756,
-        "Negative": 0.9571,
-        "Neutral": 0.9315
-    },
-    {
-        "Model": "Gemma 3 4B IT + LoRA",
-        "Positive": 0.9693,
-        "Negative": 0.9811,
-        "Neutral": 0.9487
-    }
+    {"Model": "TF-IDF + Logistic Regression",
+     "Positive": 0.9448, "Negative": 0.9500, "Neutral": 0.9610},
+    {"Model": "Gemma 3 4B IT Zero-Shot",
+     "Positive": 0.9756, "Negative": 0.9571, "Neutral": 0.9315},
+    {"Model": "Gemma 3 4B IT + LoRA",
+     "Positive": 0.9693, "Negative": 0.9811, "Neutral": 0.9487}
 ])
 
 
@@ -118,13 +118,11 @@ CM = {
         [4, 76, 1],
         [1, 0, 37]
     ]),
-
     "Gemma 3 4B IT Zero-Shot": np.array([
         [80, 1, 0],
         [2, 78, 1],
         [1, 3, 34]
     ]),
-
     "Gemma 3 4B IT + LoRA": np.array([
         [79, 0, 2],
         [2, 78, 1],
@@ -139,86 +137,85 @@ CM = {
 
 st.markdown("""
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Nunito:wght@400;600;700&family=Young+Serif&display=swap');
 
 .stApp {
-    background:
-        radial-gradient(
-            circle at 10% 0%,
-            #172554 0%,
-            #0b1220 35%,
-            #080d18 100%
-        );
-    color: #e5e7eb;
+    background-color: #F6EEDF;
+    background-image: radial-gradient(#D9C6A8 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: #4A3022;
+    font-family: 'Nunito', sans-serif;
 }
+[data-testid="stHeader"] { background: transparent; }
+[data-testid="stSidebar"] { background: #E9D9BE; border-right: 2px dashed #9C7A5B; }
 
-[data-testid="stSidebar"] {
-    background: #0b1220;
-    border-right: 1px solid #263449;
+h1, h2, h3, h4 {
+    font-family: 'Young Serif', Georgia, serif !important;
+    color: #4A3022 !important;
 }
+h1 { text-decoration: underline wavy #C89F72 2px; text-underline-offset: 10px; }
+p, label, [data-testid="stWidgetLabel"] p { color: #5C4333; }
 
 [data-testid="stMetric"] {
-    background: linear-gradient(
-        145deg,
-        #14223a,
-        #111c2e
-    );
-    border: 1px solid #263449;
-    padding: 17px;
-    border-radius: 14px;
+    background: #FFF9EE;
+    border: 1.5px solid #8B6347;
+    border-radius: 18px 6px 16px 8px;
+    box-shadow: 4px 4px 0 #D4BA94;
+    padding: 16px;
+}
+[data-testid="stMetricLabel"] p { color: #8C6A52; }
+[data-testid="stMetricValue"] { color: #6F4A32; font-family: 'Young Serif', serif; }
+
+[data-testid="stPlotlyChart"] {
+    background: #FFF9EE;
+    border: 1.5px dashed #B08D6A;
+    border-radius: 12px;
 }
 
-[data-testid="stMetricLabel"] {
-    color: #94a3b8;
-}
-
-[data-testid="stMetricValue"] {
-    color: #f8fafc;
-}
-
-h1, h2, h3 {
-    color: #f8fafc;
-}
-
-p {
-    color: #cbd5e1;
-}
+div[data-baseweb="select"] > div { background: #FFF9EE; color: #4A3022; }
+div[data-baseweb="popover"] ul { background: #FFF9EE; }
+div[data-baseweb="popover"] li { color: #4A3022; }
 
 div.stButton > button {
-    background: linear-gradient(
-        90deg,
-        #2563eb,
-        #4f46e5
-    );
-    color: white;
-    border: none;
-    border-radius: 10px;
-    padding: 9px 18px;
-    font-weight: 600;
+    background: #6F4A32;
+    border: 1.5px solid #4A3022;
+    border-radius: 14px 6px 14px 6px;
+    box-shadow: 3px 3px 0 #C89F72;
+    font-weight: 700;
 }
+div.stButton > button, div.stButton > button p { color: #FFF9EE; }
+div.stButton > button:hover { background: #573825; border-color: #4A3022; }
 
-div.stButton > button:hover {
-    background: linear-gradient(
-        90deg,
-        #1d4ed8,
-        #4338ca
-    );
-    color: white;
-    border: 1px solid #60a5fa;
-}
-
-.small-muted {
-    color: #94a3b8;
-    font-size: 0.9rem;
-}
-
+.small-muted { color: #8C6A52; font-size: 0.9rem; }
 .section-card {
-    background: #111c2e;
-    border: 1px solid #263449;
-    border-radius: 14px;
+    background: #FFF9EE;
+    border: 1.5px dashed #B08D6A;
+    border-radius: 12px;
     padding: 20px;
     margin-bottom: 15px;
 }
 
+.papan {
+    position: relative;
+    background: #FFF9EE;
+    border: 1.5px solid #8B6347;
+    border-radius: 6px;
+    box-shadow: 7px 7px 0 #D4BA94;
+    padding: 38px 34px;
+    margin: 18px 0 28px;
+}
+.papan::before {
+    content: "";
+    position: absolute;
+    top: -13px;
+    left: 42%;
+    width: 120px;
+    height: 26px;
+    background: rgba(200,159,114,.65);
+    transform: rotate(-3deg);
+}
+.papan .judul { font: 34px/1.3 'Young Serif', Georgia, serif; color: #4A3022; }
+.papan .tulisan { font: 26px 'Caveat', cursive; color: #A8553A; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -228,92 +225,52 @@ div.stButton > button:hover {
 # ============================================================
 
 def normalize_label(value):
-
     text = str(value).strip().lower()
-
     aliases = {
-        "positive": "Positive",
-        "positif": "Positive",
-        "pos": "Positive",
-
-        "negative": "Negative",
-        "negatif": "Negative",
-        "neg": "Negative",
-
-        "neutral": "Neutral",
-        "netral": "Neutral",
-        "neu": "Neutral"
+        "positive": "Positive", "positif": "Positive", "pos": "Positive",
+        "negative": "Negative", "negatif": "Negative", "neg": "Negative",
+        "neutral": "Neutral", "netral": "Neutral", "neu": "Neutral"
     }
-
     return aliases.get(text)
 
 
 def make_pipeline():
-
     return Pipeline([
-        (
-            "tfidf",
-            TfidfVectorizer(
-                ngram_range=(1, 1),
-                sublinear_tf=True,
-                max_features=100000
-            )
-        ),
-        (
-            "clf",
-            LogisticRegression(
-                C=10,
-                class_weight="balanced",
-                max_iter=2000
-            )
-        )
+        ("tfidf", TfidfVectorizer(
+            ngram_range=(1, 1),
+            sublinear_tf=True,
+            max_features=100000
+        )),
+        ("clf", LogisticRegression(
+            C=10,
+            class_weight="balanced",
+            max_iter=2000
+        ))
     ])
 
 
 def load_baseline_model():
-
     if ARTIFACT_PATH.exists():
-
         try:
             return joblib.load(ARTIFACT_PATH)
-
         except Exception as exc:
             st.error(f"Gagal membaca model: {exc}")
-
     return None
 
 
 def show_header():
-
     st.markdown("""
-    <div style="
-        display:flex;
-        align-items:center;
-        gap:10px;
-        margin-bottom:15px;
-    ">
-        <div style="font-size:30px;">💬</div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:15px;">
+        <div style="font-size:30px;">☕</div>
         <div>
-            <div style="
-                color:white;
-                font-size:23px;
-                font-weight:800;
-            ">
-                SentimentLab
-            </div>
-            <div style="
-                color:#94a3b8;
-                font-size:12px;
-            ">
-                AI E-Commerce Sentiment Analytics
-            </div>
+            <div style="color:#4A3022;font:23px 'Young Serif',serif;">SentimentLab</div>
+            <div style="color:#8C6A52;font-size:13px;">Catatan rasa dari ulasan belanja</div>
         </div>
     </div>
     """, unsafe_allow_html=True)
 
 
 def hf_inference(review_text, token, model_id):
-
     url = (
         "https://router.huggingface.co/"
         f"hf-inference/models/{model_id}"
@@ -329,34 +286,17 @@ def hf_inference(review_text, token, model_id):
 
     response = requests.post(
         url,
-        headers={
-            "Authorization": f"Bearer {token}"
-        },
-        json={
-            "inputs": prompt,
-            "options": {
-                "wait_for_model": True
-            }
-        },
+        headers={"Authorization": f"Bearer {token}"},
+        json={"inputs": prompt, "options": {"wait_for_model": True}},
         timeout=90
     )
-
     response.raise_for_status()
-
     data = response.json()
 
     if isinstance(data, list) and data:
-        answer = data[0].get(
-            "generated_text",
-            str(data[0])
-        )
-
+        answer = data[0].get("generated_text", str(data[0]))
     elif isinstance(data, dict):
-        answer = data.get(
-            "generated_text",
-            str(data)
-        )
-
+        answer = data.get("generated_text", str(data))
     else:
         answer = str(data)
 
@@ -368,9 +308,7 @@ def hf_inference(review_text, token, model_id):
     )
 
     for word in matches:
-
         label = normalize_label(word)
-
         if label:
             return label
 
@@ -378,30 +316,40 @@ def hf_inference(review_text, token, model_id):
 
 
 def show_confusion_matrix(cm):
-
     fig = px.imshow(
         cm,
         x=LABELS,
         y=LABELS,
         text_auto=True,
-        color_continuous_scale="Blues",
-        labels={
-            "x": "Prediksi",
-            "y": "Aktual",
-            "color": "Jumlah"
-        },
+        color_continuous_scale=["#F7F0E3", "#C89F72", "#6F4A32"],
+        labels={"x": "Prediksi", "y": "Aktual", "color": "Jumlah"},
         template="plotly_dark"
     )
+    st.plotly_chart(fig, use_container_width=True)
 
+
+def show_bar(metric):
+    fig = px.bar(
+        MODEL_RESULTS.sort_values(metric, ascending=True),
+        x=metric,
+        y="Model",
+        orientation="h",
+        color="Model",
+        text=metric,
+        title=f"Perbandingan {metric}",
+        template="plotly_dark"
+    )
+    fig.update_traces(
+        texttemplate="%{text:.2%}",
+        textposition="outside",
+        cliponaxis=False
+    )
     fig.update_layout(
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)"
+        showlegend=False,
+        xaxis=dict(range=[0, 1.08], tickformat=".0%"),
+        yaxis_title=""
     )
-
-    st.plotly_chart(
-        fig,
-        use_container_width=True
-    )
+    st.plotly_chart(fig, use_container_width=True)
 
 
 # ============================================================
@@ -412,27 +360,16 @@ with st.sidebar:
 
     st.markdown("""
     <div style="text-align:center;padding:10px 0;">
-        <div style="font-size:42px;">💬</div>
-        <div style="
-            color:white;
-            font-size:24px;
-            font-weight:800;
-        ">
-            SentimentLab
-        </div>
-        <div style="
-            color:#94a3b8;
-            font-size:11px;
-        ">
-            AI SENTIMENT ANALYTICS
-        </div>
+        <div style="font-size:42px;">☕</div>
+        <div style="color:#4A3022;font:24px 'Young Serif',serif;">SentimentLab</div>
+        <div style="color:#A8553A;font:20px 'Caveat',cursive;">catatan suara pembeli</div>
     </div>
     """, unsafe_allow_html=True)
 
     st.markdown("---")
 
     page = st.radio(
-        "MENU NAVIGASI",
+        "Menu navigasi",
         [
             "Dashboard",
             "Prediksi Sentimen",
@@ -443,13 +380,10 @@ with st.sidebar:
     )
 
     st.markdown("---")
-
-    st.markdown("### 🔬 Metode Penelitian")
-
+    st.markdown("### 📒 Mcchine Learning")
     st.caption("1. TF-IDF + Logistic Regression")
     st.caption("2. Gemma 3 4B IT Zero-Shot")
     st.caption("3. Gemma 3 4B IT + LoRA")
-
     st.markdown("---")
 
     if ARTIFACT_PATH.exists():
@@ -470,207 +404,49 @@ show_header()
 if page == "Dashboard":
 
     st.title("Dashboard Analisis Sentimen")
-
     st.caption(
         "Pusat pemantauan hasil eksperimen klasifikasi "
         "sentimen ulasan e-commerce berbahasa Indonesia."
     )
 
-    # --------------------------------------------------------
-    # POSTER UTAMA
-    # --------------------------------------------------------
+    # Poster utama
+    st.markdown("""
+    <div class="papan">
+        <div class="judul">Setiap ulasan punya cerita.</div>
+        <p>Analisis dan perbandingan model untuk klasifikasi
+        sentimen ulasan e-commerce Indonesia.</p>
+        <div class="tulisan">dari keranjang belanja ke catatan kita 🛍️</div>
+    </div>
+    """, unsafe_allow_html=True)
 
-    if BANNER_PATH.exists():
-
-        st.image(
-            str(BANNER_PATH),
-            use_container_width=True
-        )
-
-    else:
-
-        st.markdown("""
-        <div style="
-            background:linear-gradient(
-                115deg,
-                #10234b,
-                #312e81,
-                #075985
-            );
-            border:1px solid #334c83;
-            border-radius:18px;
-            padding:35px;
-            margin:10px 0 22px 0;
-        ">
-            <div style="
-                color:#93c5fd;
-                font-size:13px;
-                letter-spacing:2px;
-                font-weight:700;
-            ">
-                AI-POWERED SENTIMENT ANALYTICS
-            </div>
-
-            <div style="
-                color:white;
-                font-size:34px;
-                font-weight:800;
-                margin-top:12px;
-            ">
-                Understand Opinions,<br>
-                Drive Better Decisions.
-            </div>
-
-            <div style="
-                color:#dbeafe;
-                font-size:15px;
-                margin-top:12px;
-            ">
-                Analisis dan perbandingan model AI untuk
-                klasifikasi sentimen ulasan e-commerce Indonesia.
-            </div>
-
-            <div style="
-                font-size:42px;
-                margin-top:18px;
-            ">
-                🛒 💬 🤖 ⭐ 📈
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
-
-    # --------------------------------------------------------
-    # KARTU STATISTIK
-    # --------------------------------------------------------
-
-    best_model = MODEL_RESULTS.loc[
-        MODEL_RESULTS["Macro-F1"].idxmax()
-    ]
+    # Kartu statistik
+    best_model = MODEL_RESULTS.loc[MODEL_RESULTS["Macro-F1"].idxmax()]
 
     col1, col2, col3, col4 = st.columns(4)
-
-    col1.metric(
-        "📁 Sampel Eksperimen",
-        "2.000"
-    )
-
-    col2.metric(
-        "🤖 Model Dibandingkan",
-        str(len(MODEL_RESULTS))
-    )
-
-    col3.metric(
-        "🏆 Macro-F1 Terbaik",
-        f"{best_model['Macro-F1']:.2%}"
-    )
-
-    col4.metric(
-        "💬 Kategori Sentimen",
-        str(len(LABELS))
-    )
+    col1.metric("📁 Sampel Eksperimen", "2.000")
+    col2.metric("🧺 Model Dibandingkan", str(len(MODEL_RESULTS)))
+    col3.metric("🌟 Macro-F1 Terbaik", f"{best_model['Macro-F1']:.2%}")
+    col4.metric("💌 Kategori Sentimen", str(len(LABELS)))
 
     st.markdown("---")
 
-    # --------------------------------------------------------
-    # PERFORMA MODEL
-    # --------------------------------------------------------
-
+    # Performa model
     st.subheader("📈 Performa Model")
-
     left, right = st.columns([1.4, 1])
 
     with left:
-
-        fig_macro = px.bar(
-            MODEL_RESULTS.sort_values(
-                "Macro-F1",
-                ascending=True
-            ),
-            x="Macro-F1",
-            y="Model",
-            orientation="h",
-            color="Model",
-            text="Macro-F1",
-            title="Perbandingan Macro-F1",
-            template="plotly_dark"
-        )
-
-        fig_macro.update_traces(
-            texttemplate="%{text:.2%}",
-            textposition="outside",
-            cliponaxis=False
-        )
-
-        fig_macro.update_layout(
-            showlegend=False,
-            paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="rgba(0,0,0,0)",
-            xaxis=dict(
-                range=[0, 1.08],
-                tickformat=".0%"
-            ),
-            yaxis_title=""
-        )
-
-        st.plotly_chart(
-            fig_macro,
-            use_container_width=True
-        )
+        show_bar("Macro-F1")
 
     with right:
-
         metric_choice = st.selectbox(
             "Pilih Metrik Evaluasi",
-            [
-                "Accuracy",
-                "Precision macro",
-                "Recall macro",
-                "Macro-F1"
-            ]
+            ["Accuracy", "Precision macro", "Recall macro", "Macro-F1"]
         )
-
-        fig_metric = px.bar(
-            MODEL_RESULTS.sort_values(
-                metric_choice,
-                ascending=True
-            ),
-            x=metric_choice,
-            y="Model",
-            orientation="h",
-            color="Model",
-            text=metric_choice,
-            title=f"Perbandingan {metric_choice}",
-            template="plotly_dark"
-        )
-
-        fig_metric.update_traces(
-            texttemplate="%{text:.2%}",
-            textposition="outside",
-            cliponaxis=False
-        )
-
-        fig_metric.update_layout(
-            showlegend=False,
-            paper_bgcolor="rgba(0,0,0,0)",
-            plot_bgcolor="rgba(0,0,0,0)",
-            xaxis=dict(
-                range=[0, 1.08],
-                tickformat=".0%"
-            ),
-            yaxis_title=""
-        )
-
-        st.plotly_chart(
-            fig_metric,
-            use_container_width=True
-        )
+        show_bar(metric_choice)
 
     st.markdown("---")
 
-    # --------------------------------------------------------
-    # DISTRIBUSI SENTIMEN
-    # --------------------------------------------------------
-
+    # Distribusi sentimen
     st.subheader("🎯 Distribusi Sentimen Data Uji")
 
     selected_model = st.selectbox(
@@ -679,17 +455,14 @@ if page == "Dashboard":
         key="dashboard_cm_model"
     )
 
-    selected_cm = CM[selected_model]
-
     distribution = pd.DataFrame({
         "Sentimen": LABELS,
-        "Jumlah": selected_cm.sum(axis=1)
+        "Jumlah": CM[selected_model].sum(axis=1)
     })
 
     pie_col, info_col = st.columns([1.2, 1])
 
     with pie_col:
-
         fig_pie = px.pie(
             distribution,
             names="Sentimen",
@@ -697,47 +470,25 @@ if page == "Dashboard":
             hole=0.58,
             color="Sentimen",
             color_discrete_map={
-                "Positive": "#22c55e",
-                "Negative": "#ef4444",
-                "Neutral": "#3b82f6"
+                "Positive": "#8A8B5C",
+                "Negative": "#A8553A",
+                "Neutral": "#C89F72"
             },
             title="Distribusi Label Aktual",
             template="plotly_dark"
         )
-
-        fig_pie.update_layout(
-            paper_bgcolor="rgba(0,0,0,0)"
-        )
-
-        st.plotly_chart(
-            fig_pie,
-            use_container_width=True
-        )
+        st.plotly_chart(fig_pie, use_container_width=True)
 
     with info_col:
-
         st.markdown("#### Ringkasan Kategori")
-
         total = int(distribution["Jumlah"].sum())
 
         for _, row in distribution.iterrows():
-
             count = int(row["Jumlah"])
-
-            proportion = (
-                count / total
-                if total > 0 else 0
-            )
-
-            st.write(
-                f"**{row['Sentimen']}** — {count} data"
-            )
-
+            proportion = count / total if total > 0 else 0
+            st.write(f"**{row['Sentimen']}**: {count} data")
             st.progress(proportion)
-
-            st.caption(
-                f"{proportion:.1%} dari data uji"
-            )
+            st.caption(f"{proportion:.1%} dari data uji")
 
     st.caption(
         "Distribusi menggunakan jumlah label aktual "
@@ -746,10 +497,7 @@ if page == "Dashboard":
 
     st.markdown("---")
 
-    # --------------------------------------------------------
-    # F1 SCORE PER KELAS
-    # --------------------------------------------------------
-
+    # F1-score per kelas
     st.subheader("📊 Analisis F1-Score Setiap Kelas")
 
     f1_long = F1_CLASS.melt(
@@ -768,170 +516,17 @@ if page == "Dashboard":
         title="Perbandingan F1-Score per Kategori Sentimen",
         template="plotly_dark"
     )
-
     fig_f1.update_traces(
         texttemplate="%{text:.2%}",
         textposition="outside",
         cliponaxis=False
     )
-
     fig_f1.update_layout(
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        yaxis=dict(
-            range=[0, 1.12],
-            tickformat=".0%"
-        ),
-        xaxis_title=""
+        yaxis=dict(range=[0, 1.1], tickformat=".0%"),
+        legend=dict(orientation="h", y=-0.2)
     )
+    st.plotly_chart(fig_f1, use_container_width=True)
 
-    st.plotly_chart(
-        fig_f1,
-        use_container_width=True
-    )
-
-    st.markdown("---")
-
-    # --------------------------------------------------------
-    # BEST MODEL
-    # --------------------------------------------------------
-
-    st.subheader("🏆 Model dengan Performa Terbaik")
-
-    best_col, detail_col = st.columns([1, 2])
-
-    with best_col:
-
-        st.markdown(
-            f"""
-            <div style="
-                background:linear-gradient(
-                    140deg,
-                    #064e3b,
-                    #065f46
-                );
-                border:1px solid #10b981;
-                border-radius:16px;
-                padding:25px;
-                text-align:center;
-                min-height:190px;
-            ">
-                <div style="font-size:48px;">🏆</div>
-
-                <div style="
-                    font-size:22px;
-                    color:white;
-                    font-weight:800;
-                ">
-                    BEST MODEL
-                </div>
-
-                <div style="
-                    font-size:15px;
-                    color:#a7f3d0;
-                    margin-top:10px;
-                ">
-                    {best_model['Model']}
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
-
-    with detail_col:
-
-        c1, c2 = st.columns(2)
-
-        c1.metric(
-            "Macro-F1",
-            f"{best_model['Macro-F1']:.4f}"
-        )
-
-        c2.metric(
-            "Accuracy",
-            f"{best_model['Accuracy']:.4f}"
-        )
-
-        c3, c4 = st.columns(2)
-
-        c3.metric(
-            "Precision Macro",
-            f"{best_model['Precision macro']:.4f}"
-        )
-
-        c4.metric(
-            "Recall Macro",
-            f"{best_model['Recall macro']:.4f}"
-        )
-
-    st.markdown("---")
-
-    # --------------------------------------------------------
-    # RIWAYAT PREDIKSI
-    # --------------------------------------------------------
-
-    st.subheader("📝 Riwayat Prediksi Baseline")
-
-    if "test_data" in st.session_state:
-
-        st.dataframe(
-            st.session_state["test_data"].tail(10),
-            use_container_width=True,
-            hide_index=True
-        )
-
-    else:
-
-        st.info(
-            "Riwayat prediksi belum tersedia. "
-            "Jalankan pengujian dataset terlebih dahulu."
-        )
-
-    # --------------------------------------------------------
-    # INSIGHT PENELITIAN
-    # --------------------------------------------------------
-
-    st.markdown(
-        f"""
-        <div style="
-            background:linear-gradient(
-                100deg,
-                #172554,
-                #1e3a8a
-            );
-            border:1px solid #3b82f6;
-            border-radius:15px;
-            padding:22px;
-            margin-top:15px;
-        ">
-            <div style="
-                font-size:19px;
-                color:#fbbf24;
-                font-weight:800;
-            ">
-                💡 Insight Penelitian
-            </div>
-
-            <div style="
-                color:#e0e7ff;
-                margin-top:10px;
-                line-height:1.7;
-            ">
-                Berdasarkan angka eksperimen yang dimasukkan ke aplikasi,
-                <b>{best_model['Model']}</b> memperoleh nilai Macro-F1
-                tertinggi sebesar
-                <b>{best_model['Macro-F1']:.4f}</b>
-                di antara model yang dibandingkan.
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-
-    st.caption(
-        "Pastikan metrik dan confusion matrix sudah sesuai "
-        "dengan hasil eksperimen Colab."
-    )
 
 
 # ============================================================
@@ -940,195 +535,35 @@ if page == "Dashboard":
 
 elif page == "Prediksi Sentimen":
 
-    st.title("🔍 Prediksi Sentimen Ulasan")
-
-    st.write(
-        "Masukkan teks ulasan untuk mengetahui "
-        "kategori sentimennya."
+    st.title("Prediksi Sentimen")
+    metode = st.radio(
+        "Metode",
+        ["TF-IDF + Logistic Regression", "Gemma Zero-Shot (Hugging Face)"],
+        horizontal=True
     )
+    ulasan = st.text_area("Tulis ulasan", placeholder="Barangnya bagus, pengiriman cepat")
 
-    model_choice = st.selectbox(
-        "Pilih Mesin Prediksi",
-        [
-            "TF-IDF + Logistic Regression (Model Lokal)",
-            "Gemma melalui Hugging Face API"
-        ]
-    )
+    if metode.startswith("Gemma"):
+        token = st.text_input("Token Hugging Face", type="password")
+        model_id = st.text_input("ID model", "google/gemma-3-4b-it")
 
-    review = st.text_area(
-        "Teks Ulasan",
-        placeholder=(
-            "Contoh: Barang bagus, pengiriman cepat "
-            "dan penjual ramah..."
-        ),
-        height=140
-    )
-
-    # MODEL LOKAL
-
-    if model_choice.startswith("TF-IDF"):
-
-        model = load_baseline_model()
-
-        if model is None:
-
-            st.warning(
-                "Model baseline belum tersedia. "
-                "Latih model melalui menu Pengujian Dataset."
-            )
-
-        if st.button(
-            "Analisis Sentimen",
-            type="primary"
-        ):
-
-            if not review.strip():
-
-                st.warning(
-                    "Masukkan teks ulasan terlebih dahulu."
-                )
-
-            elif model is None:
-
-                st.error(
-                    "Model belum tersedia. "
-                    "Latih model terlebih dahulu."
-                )
-
+    if st.button("Prediksi sentimen"):
+        if not ulasan.strip():
+            st.warning("Isi ulasan terlebih dahulu.")
+        elif metode.startswith("TF-IDF"):
+            model = load_baseline_model()
+            if model is None:
+                st.warning("Latih model dulu di menu Pengujian Dataset.")
             else:
-
-                try:
-
-                    start = time.perf_counter()
-
-                    prediction = model.predict(
-                        [review]
-                    )[0]
-
-                    elapsed = (
-                        time.perf_counter() - start
-                    )
-
-                    st.success(
-                        f"### Hasil Prediksi: {prediction}"
-                    )
-
-                    st.caption(
-                        f"Waktu inferensi: {elapsed:.6f} detik"
-                    )
-
-                    st.session_state["last_prediction"] = {
-                        "Ulasan": review,
-                        "Prediksi": prediction,
-                        "Waktu": elapsed
-                    }
-
-                except Exception as exc:
-
-                    st.error(
-                        f"Prediksi gagal: {exc}"
-                    )
-
-    # MODEL HUGGING FACE
-
-    else:
-
-        st.info(
-            "Prediksi ini memerlukan token Hugging Face "
-            "dan endpoint model yang mendukung inference."
-        )
-
-        token = st.text_input(
-            "Hugging Face Token",
-            type="password",
-            value=os.getenv("HF_TOKEN", "")
-        )
-
-        model_id = st.text_input(
-            "Model ID",
-            value=os.getenv(
-                "HF_MODEL_ID",
-                "google/gemma-3-4b-it"
-            )
-        )
-
-        if st.button(
-            "Prediksi dengan API",
-            type="primary"
-        ):
-
-            if not review.strip():
-
-                st.warning(
-                    "Masukkan teks ulasan terlebih dahulu."
-                )
-
-            elif not token:
-
-                st.error(
-                    "Masukkan token Hugging Face."
-                )
-
-            else:
-
-                try:
-
-                    with st.spinner(
-                        "Memproses prediksi..."
-                    ):
-
-                        start = time.perf_counter()
-
-                        prediction = hf_inference(
-                            review,
-                            token,
-                            model_id
-                        )
-
-                        elapsed = (
-                            time.perf_counter() - start
-                        )
-
-                    if prediction == "Output tidak valid":
-
-                        st.warning(
-                            "Model memberikan output "
-                            "yang tidak dapat dikenali."
-                        )
-
-                    else:
-
-                        st.success(
-                            f"### Hasil Prediksi: {prediction}"
-                        )
-
-                    st.caption(
-                        f"Waktu respons: {elapsed:.2f} detik"
-                    )
-
-                except requests.exceptions.HTTPError as exc:
-
-                    detail = (
-                        exc.response.text[:1000]
-                        if exc.response is not None
-                        else str(exc)
-                    )
-
-                    st.error(
-                        f"Permintaan API gagal: {detail}"
-                    )
-
-                except Exception as exc:
-
-                    st.error(
-                        f"Terjadi kesalahan: {exc}"
-                    )
-
-        st.warning(
-            "Endpoint Hugging Face harus mendukung "
-            "text generation. Inferensi Gemma + LoRA "
-            "belum diintegrasikan pada halaman ini."
-        )
+                hasil = normalize_label(model.predict([ulasan])[0])
+                st.success(f"Sentimen: {hasil or 'tidak dikenali'}")
+        elif not token:
+            st.warning("Isi token Hugging Face.")
+        else:
+            try:
+                st.success(f"Sentimen: {hf_inference(ulasan, token, model_id)}")
+            except requests.RequestException as exc:
+                st.error(f"Permintaan gagal: {exc}")
 
 
 # ============================================================
@@ -1137,366 +572,55 @@ elif page == "Prediksi Sentimen":
 
 elif page == "Pengujian Dataset":
 
-    st.title("🧪 Pengujian Dataset")
+    st.title("Pengujian Dataset")
 
-    st.write(
-        "Unggah dataset CSV untuk melatih dan "
-        "mengevaluasi model baseline."
-    )
+    def baca_data(label_unggah, kunci):
+        berkas = st.file_uploader(label_unggah, type="csv", key=kunci)
+        if berkas is None:
+            return None
+        df = pd.read_csv(berkas)
+        kolom_teks = st.selectbox("Kolom ulasan", df.columns, key=kunci + "_teks")
+        kolom_label = st.selectbox(
+            "Kolom label", df.columns,
+            index=len(df.columns) - 1, key=kunci + "_label"
+        )
+        data = pd.DataFrame({
+            "teks": df[kolom_teks].astype(str),
+            "label": df[kolom_label].map(normalize_label)
+        }).dropna()
+        st.caption(f"{len(data)} baris siap dipakai.")
+        return data
 
-    uploaded_file = st.file_uploader(
-        "Unggah Dataset CSV",
-        type=["csv"]
-    )
+    st.subheader("Latih model")
+    latih = baca_data("Unggah split_train.csv", "latih")
 
-    if uploaded_file is not None:
+    if latih is not None and st.button("Latih model"):
+        if latih["label"].nunique() < 2:
+            st.error("Data latih butuh minimal dua kategori label. Periksa kolom label.")
+        else:
+            model = make_pipeline().fit(latih["teks"], latih["label"])
+            joblib.dump(model, ARTIFACT_PATH)
+            st.success("Model selesai dilatih dan disimpan.")
 
-        try:
+    st.subheader("Uji model")
+    uji = baca_data("Unggah split_test.csv", "uji")
 
-            df = pd.read_csv(uploaded_file)
-
-            if df.empty:
-
-                st.error(
-                    "Dataset tidak memiliki data."
-                )
-
-                st.stop()
-
-            st.markdown("### Preview Dataset")
-
-            st.dataframe(
-                df.head(10),
-                use_container_width=True
+    if uji is not None and st.button("Uji model"):
+        model = load_baseline_model()
+        if model is None:
+            st.warning("Latih model terlebih dahulu.")
+        elif uji.empty:
+            st.error("Tidak ada label yang dikenali. Periksa kolom label.")
+        else:
+            uji["prediksi"] = [normalize_label(p) for p in model.predict(uji["teks"])]
+            st.metric("Accuracy", f"{accuracy_score(uji['label'], uji['prediksi']):.2%}")
+            show_confusion_matrix(
+                confusion_matrix(uji["label"], uji["prediksi"], labels=LABELS)
             )
-
-            st.write(
-                f"Jumlah data: {len(df):,}"
-            )
-
-            text_col = st.selectbox(
-                "Pilih Kolom Teks Ulasan",
-                list(df.columns)
-            )
-
-            possible_labels = [
-                col for col in df.columns
-                if str(col).lower() in [
-                    "sentiment",
-                    "label",
-                    "sentimen",
-                    "class",
-                    "target"
-                ]
-            ]
-
-            label_options = (
-                ["-- Tidak ada label --"]
-                + list(df.columns)
-            )
-
-            default_index = (
-                list(df.columns).index(
-                    possible_labels[0]
-                ) + 1
-                if possible_labels else 0
-            )
-
-            label_col = st.selectbox(
-                "Pilih Kolom Label",
-                label_options,
-                index=default_index
-            )
-
-            # DATA BERLABEL
-
-            if label_col != "-- Tidak ada label --":
-
-                clean = df[
-                    [text_col, label_col]
-                ].dropna().copy()
-
-                clean.columns = [
-                    "text",
-                    "label_raw"
-                ]
-
-                clean["text"] = (
-                    clean["text"]
-                    .astype(str)
-                    .str.strip()
-                )
-
-                clean["label"] = (
-                    clean["label_raw"]
-                    .map(normalize_label)
-                )
-
-                clean = clean[
-                    (clean["text"] != "")
-                    & clean["label"].isin(LABELS)
-                ].copy()
-
-                st.markdown("### Distribusi Label")
-
-                if clean.empty:
-
-                    st.error(
-                        "Tidak ditemukan label yang valid. "
-                        "Gunakan Positive, Negative, Neutral "
-                        "atau padanan Bahasa Indonesianya."
-                    )
-
-                else:
-
-                    label_counts = (
-                        clean["label"]
-                        .value_counts()
-                        .reindex(LABELS, fill_value=0)
-                    )
-
-                    fig_labels = px.pie(
-                        values=label_counts.values,
-                        names=label_counts.index,
-                        hole=0.5,
-                        title="Distribusi Label Dataset",
-                        color=label_counts.index,
-                        color_discrete_map={
-                            "Positive": "#22c55e",
-                            "Negative": "#ef4444",
-                            "Neutral": "#3b82f6"
-                        },
-                        template="plotly_dark"
-                    )
-
-                    st.plotly_chart(
-                        fig_labels,
-                        use_container_width=True
-                    )
-
-                if st.button(
-                    "Latih Baseline TF-IDF + Logistic Regression",
-                    type="primary",
-                    disabled=clean.empty
-                ):
-
-                    class_counts = (
-                        clean["label"].value_counts()
-                    )
-
-                    if (
-                        clean["text"].nunique() < 6
-                        or clean["label"].nunique() < 2
-                    ):
-
-                        st.error(
-                            "Data terlalu sedikit "
-                            "atau hanya memiliki satu kelas."
-                        )
-
-                    elif class_counts.min() < 2:
-
-                        st.error(
-                            "Setiap kelas membutuhkan "
-                            "minimal 2 sampel."
-                        )
-
-                    else:
-
-                        try:
-
-                            X_train, X_test, y_train, y_test = (
-                                train_test_split(
-                                    clean["text"],
-                                    clean["label"],
-                                    test_size=0.2,
-                                    random_state=42,
-                                    stratify=clean["label"]
-                                )
-                            )
-
-                            pipeline = make_pipeline()
-
-                            with st.spinner(
-                                "Melatih model..."
-                            ):
-
-                                start = time.perf_counter()
-
-                                pipeline.fit(
-                                    X_train,
-                                    y_train
-                                )
-
-                                train_time = (
-                                    time.perf_counter() - start
-                                )
-
-                            predictions = pipeline.predict(
-                                X_test
-                            )
-
-                            # SIMPAN MODEL
-
-                            joblib.dump(
-                                pipeline,
-                                ARTIFACT_PATH
-                            )
-
-                            st.session_state[
-                                "trained_pipeline"
-                            ] = pipeline
-
-                            report = classification_report(
-                                y_test,
-                                predictions,
-                                labels=LABELS,
-                                output_dict=True,
-                                zero_division=0
-                            )
-
-                            st.session_state[
-                                "eval_report"
-                            ] = report
-
-                            st.session_state[
-                                "eval_cm"
-                            ] = confusion_matrix(
-                                y_test,
-                                predictions,
-                                labels=LABELS
-                            )
-
-                            st.session_state[
-                                "train_time"
-                            ] = train_time
-
-                            st.session_state[
-                                "test_data"
-                            ] = pd.DataFrame({
-                                "text": X_test.values,
-                                "label_aktual": y_test.values,
-                                "prediksi": predictions
-                            })
-
-                            st.session_state[
-                                "eval_accuracy"
-                            ] = accuracy_score(
-                                y_test,
-                                predictions
-                            )
-
-                            st.success(
-                                "Pelatihan berhasil! "
-                                "Model telah disimpan."
-                            )
-
-                            st.metric(
-                                "Waktu Training",
-                                f"{train_time:.3f} detik"
-                            )
-
-                            st.metric(
-                                "Accuracy",
-                                f"{accuracy_score(y_test, predictions):.4f}"
-                            )
-
-                        except Exception as exc:
-
-                            st.error(
-                                f"Pelatihan gagal: {exc}"
-                            )
-
-                # HASIL EVALUASI
-
-                if "eval_report" in st.session_state:
-
-                    st.markdown("---")
-                    st.markdown("### Hasil Evaluasi")
-
-                    report = st.session_state[
-                        "eval_report"
-                    ]
-
-                    st.dataframe(
-                        pd.DataFrame(report).transpose(),
-                        use_container_width=True
-                    )
-
-                    st.markdown("### Confusion Matrix")
-
-                    show_confusion_matrix(
-                        st.session_state["eval_cm"]
-                    )
-
-                    st.download_button(
-                        "Unduh Model (.joblib)",
-                        data=ARTIFACT_PATH.read_bytes(),
-                        file_name="baseline_pipeline.joblib",
-                        mime="application/octet-stream"
-                    )
-
-                    st.download_button(
-                        "Unduh Hasil Prediksi (.csv)",
-                        data=st.session_state[
-                            "test_data"
-                        ].to_csv(
-                            index=False
-                        ).encode("utf-8"),
-                        file_name="hasil_prediksi.csv",
-                        mime="text/csv"
-                    )
-
-            # DATA TANPA LABEL
-
-            else:
-
-                model = st.session_state.get(
-                    "trained_pipeline"
-                )
-
-                if model is None:
-                    model = load_baseline_model()
-
-                if model is None:
-
-                    st.warning(
-                        "Latih model terlebih dahulu "
-                        "menggunakan dataset berlabel."
-                    )
-
-                elif st.button(
-                    "Prediksi Seluruh Baris"
-                ):
-
-                    output_df = df.copy()
-
-                    output_df[
-                        "prediksi_sentimen"
-                    ] = model.predict(
-                        output_df[text_col]
-                        .fillna("")
-                        .astype(str)
-                    )
-
-                    st.dataframe(
-                        output_df,
-                        use_container_width=True
-                    )
-
-                    st.download_button(
-                        "Unduh Hasil Klasifikasi",
-                        data=output_df.to_csv(
-                            index=False
-                        ).encode("utf-8"),
-                        file_name="hasil_klasifikasi.csv",
-                        mime="text/csv"
-                    )
-
-        except Exception as exc:
-
-            st.error(
-                f"Dataset gagal diproses: {exc}"
+            st.dataframe(uji, use_container_width=True)
+            st.download_button(
+                "Unduh hasil", uji.to_csv(index=False),
+                "hasil_prediksi.csv", "text/csv"
             )
 
 
@@ -1506,301 +630,34 @@ elif page == "Pengujian Dataset":
 
 elif page == "Perbandingan Model":
 
-    st.title("📊 Perbandingan Model")
+    st.title("Perbandingan Model")
+    st.dataframe(MODEL_RESULTS, hide_index=True, use_container_width=True)
 
-    st.write(
-        "Perbandingan performa model berdasarkan "
-        "hasil eksperimen penelitian."
+    pilihan = st.selectbox(
+        "Metrik",
+        ["Macro-F1", "Accuracy", "Precision macro", "Recall macro"]
     )
+    show_bar(pilihan)
 
-    st.dataframe(
-        MODEL_RESULTS.style.format({
-            "Precision macro": "{:.4f}",
-            "Recall macro": "{:.4f}",
-            "Macro-F1": "{:.4f}",
-            "Accuracy": "{:.4f}",
-            "Training (detik)": "{:.2f}",
-            "Inferensi 200 sampel (detik)": "{:.3f}"
-        }),
-        use_container_width=True
-    )
-
-    best = MODEL_RESULTS.loc[
-        MODEL_RESULTS["Macro-F1"].idxmax()
-    ]
-
-    col1, col2, col3 = st.columns(3)
-
-    col1.metric(
-        "Macro-F1 Terbaik",
-        f"{best['Macro-F1']:.4f}"
-    )
-
-    col2.metric(
-        "Accuracy Terbaik",
-        f"{best['Accuracy']:.4f}"
-    )
-
-    col3.metric(
-        "Waktu Training LoRA",
-        f"{MODEL_RESULTS.iloc[2]['Training (detik)'] / 60:.1f} menit"
-    )
-
-    st.markdown("---")
-
-    st.subheader("Perbandingan Metrik")
-
-    metrics_long = MODEL_RESULTS.melt(
-        id_vars="Model",
-        value_vars=[
-            "Accuracy",
-            "Macro-F1",
-            "Precision macro",
-            "Recall macro"
-        ],
-        var_name="Metrik",
-        value_name="Nilai"
-    )
-
-    fig = px.bar(
-        metrics_long,
-        x="Model",
-        y="Nilai",
-        color="Metrik",
-        barmode="group",
-        text_auto=".3f",
-        template="plotly_dark"
-    )
-
-    fig.update_layout(
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        yaxis=dict(
-            range=[0, 1.1]
-        )
-    )
-
-    st.plotly_chart(
-        fig,
-        use_container_width=True
-    )
-
-    st.markdown("---")
-
-    st.subheader("F1-Score Setiap Kelas")
-
-    f1_long = F1_CLASS.melt(
-        id_vars="Model",
-        var_name="Kelas",
-        value_name="F1-Score"
-    )
-
-    fig2 = px.bar(
-        f1_long,
-        x="Kelas",
-        y="F1-Score",
-        color="Model",
-        barmode="group",
-        text_auto=".4f",
-        template="plotly_dark"
-    )
-
-    fig2.update_layout(
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        yaxis=dict(
-            range=[0, 1.1]
-        )
-    )
-
-    st.plotly_chart(
-        fig2,
-        use_container_width=True
-    )
-
-    st.markdown("---")
-
-    st.subheader("Confusion Matrix")
-
-    selected_model = st.selectbox(
-        "Pilih Model",
-        list(CM.keys())
-    )
-
-    show_confusion_matrix(
-        CM[selected_model]
-    )
-
-    st.download_button(
-        "Unduh Hasil Eksperimen CSV",
-        data=MODEL_RESULTS.to_csv(
-            index=False
-        ).encode("utf-8"),
-        file_name="hasil_perbandingan_model.csv",
-        mime="text/csv"
-    )
-
-    st.caption(
-        "Pastikan angka hasil eksperimen sesuai "
-        "dengan hasil pengujian penelitian."
-    )
+    st.subheader("Confusion matrix")
+    nama = st.selectbox("Model", list(CM.keys()))
+    show_confusion_matrix(CM[nama])
 
 
 # ============================================================
-# 10. TENTANG DAN PANDUAN
+# 10. TENTANG & PANDUAN
 # ============================================================
 
 elif page == "Tentang & Panduan":
 
-    st.title("ℹ️ Tentang SentimentLab")
-
-    st.markdown("""
-    <div style="
-        background:linear-gradient(120deg,#172554,#312e81);
-        border-radius:16px;
-        padding:25px;
-        border:1px solid #334155;
-    ">
-        <h2 style="color:white;">
-            SentimentLab
-        </h2>
-
-        <p style="color:#c7d2fe;">
-            Platform analisis sentimen berbasis machine learning
-            dan large language model untuk mengklasifikasikan
-            ulasan e-commerce berbahasa Indonesia.
-        </p>
-
-        <div style="font-size:35px;">
-            🤖 💬 🛒 📊
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
-
-    st.markdown("### Kategori Sentimen")
-
-    col1, col2, col3 = st.columns(3)
-
-    with col1:
-        st.success("😊 Positive")
-        st.caption(
-            "Ulasan yang menunjukkan kepuasan "
-            "atau penilaian positif."
-        )
-
-    with col2:
-        st.error("😠 Negative")
-        st.caption(
-            "Ulasan yang menunjukkan keluhan "
-            "atau penilaian negatif."
-        )
-
-    with col3:
-        st.info("😐 Neutral")
-        st.caption(
-            "Ulasan yang bersifat informatif "
-            "atau tidak menunjukkan kecenderungan sentimen."
-        )
-
-    st.markdown("---")
-
-    st.markdown("### Metode Penelitian")
-
-    st.markdown("""
-    **1. TF-IDF + Logistic Regression**
-
-    Digunakan sebagai model pembanding berbasis machine learning.
-
-    **2. Gemma 3 4B IT Zero-Shot Prompting**
-
-    Mengklasifikasikan sentimen menggunakan instruksi tanpa
-    pelatihan khusus pada dataset penelitian.
-
-    **3. Gemma 3 4B IT + LoRA Fine-Tuning**
-
-    Mengadaptasi model bahasa menggunakan pendekatan
-    Low-Rank Adaptation.
-    """)
-
-    st.markdown("---")
-
-    st.markdown("### Panduan Penggunaan")
-
-    st.markdown("""
-    1. Buka menu **Pengujian Dataset**.
-    2. Unggah dataset dalam format CSV.
-    3. Tentukan kolom teks dan label.
-    4. Latih model baseline.
-    5. Buka menu **Prediksi Sentimen**.
-    6. Masukkan teks ulasan.
-    7. Jalankan prediksi.
-    8. Buka menu **Dashboard** untuk melihat ringkasan.
-    """)
-
-    st.markdown("---")
-
-    st.markdown("### Contoh Format Dataset")
-
-    example = pd.DataFrame({
-        "review": [
-            "Barang bagus dan pengiriman cepat",
-            "Barang rusak dan mengecewakan",
-            "Produk sudah diterima"
-        ],
-        "sentiment": [
-            "Positive",
-            "Negative",
-            "Neutral"
-        ]
-    })
-
-    st.dataframe(
-        example,
-        use_container_width=True,
-        hide_index=True
+    st.title("Tentang & Panduan")
+    st.write(
+        "SentimentLab mengelompokkan ulasan e-commerce berbahasa Indonesia "
+        "menjadi Positive, Negative, atau Neutral."
     )
-
-    st.markdown("### Informasi Model")
-
-    if ARTIFACT_PATH.exists():
-
-        st.success(
-            "Model baseline sudah tersedia."
-        )
-
-    else:
-
-        st.warning(
-            "Model baseline belum dilatih."
-        )
-
-
-# ============================================================
-# 11. FOOTER
-# ============================================================
-
-st.markdown("---")
-
-st.markdown("""
-<div style="
-    text-align:center;
-    color:#94a3b8;
-    padding:15px;
-">
-    <div style="
-        font-size:18px;
-        font-weight:700;
-        color:#cbd5e1;
-    ">
-        💬 SentimentLab
-    </div>
-
-    <div style="font-size:12px;margin-top:5px;">
-        E-Commerce Sentiment Analysis
-    </div>
-
-    <div style="font-size:11px;margin-top:5px;">
-        Final Project Pembelajaran Mesin
-    </div>
-</div>
-""", unsafe_allow_html=True)
+    st.markdown("""
+1. Buka **Pengujian Dataset**, unggah data latih, lalu latih model.
+2. Unggah data uji untuk melihat hasil pengujian.
+3. Buka **Prediksi Sentimen** untuk mencoba satu ulasan.
+4. Buka **Perbandingan Model** untuk melihat hasil eksperimen.
+""")
